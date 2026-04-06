@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VA Master — Les Versements Anticipés d'Impôts</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--navy:#0f1b2d;--navy-light:#1a2d47;--navy-mid:#243b5c;
+--accent:#ff6b35;--accent-glow:#ff8c5a;
+--green:#00d68f;--green-dark:#00b377;
+--red:#ff4757;--red-dark:#e03e4d;
+--blue:#3b82f6;--blue-light:#60a5fa;
+--gold:#fbbf24;
+--bg:#080e1a;--card:#0d1929;--card-hover:#111f35;
+--text:#e2e8f0;--text-dim:#8899aa;--text-bright:#f8fafc;
+--border:#1e3150;
+--radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 0%,rgba(59,130,246,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(255,107,53,.06) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+/* NAV */
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,14,26,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px}
+.top-bar .logo{font-weight:800;font-size:1.3rem;color:var(--accent);letter-spacing:-0.5px}
+.top-bar .logo span{color:var(--text-dim);font-weight:400;font-size:.85rem;margin-left:.5rem}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{background:none;border:none;color:var(--text-dim);font-family:inherit;font-size:.85rem;font-weight:500;padding:.5rem 1rem;border-radius:8px;cursor:pointer;transition:.2s}
+.nav-tab:hover{color:var(--text);background:var(--navy-light)}
+.nav-tab.active{color:var(--accent);background:rgba(255,107,53,.1)}
+
+/* SECTIONS */
+.main{padding-top:80px;max-width:1100px;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem;position:relative;z-index:1}
+section{display:none;animation:fadeUp .4s ease}
+section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{text-align:center;padding:4rem 0 3rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--text-bright),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.75rem}
+.hero p{color:var(--text-dim);font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2rem}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:left;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.hero-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,107,53,.1)}
+.hero-card .num{font-family:'JetBrains Mono';font-size:3rem;font-weight:700;color:rgba(255,107,53,.15);position:absolute;top:10px;right:16px}
+.hero-card h3{font-size:1.1rem;font-weight:700;margin-bottom:.4rem;color:var(--text-bright)}
+.hero-card p{font-size:.85rem;color:var(--text-dim);line-height:1.5}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:.75rem}
+.badge-blue{background:rgba(59,130,246,.15);color:var(--blue-light)}
+.badge-green{background:rgba(0,214,143,.15);color:var(--green)}
+.badge-orange{background:rgba(255,107,53,.15);color:var(--accent)}
+
+/* COMMON */
+.section-title{font-size:1.8rem;font-weight:800;margin-bottom:.5rem;letter-spacing:-.5px;color:var(--text-bright)}
+.section-sub{color:var(--text-dim);margin-bottom:2rem;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin-bottom:1.25rem}
+.card h3{font-size:1.05rem;font-weight:700;margin-bottom:.75rem;color:var(--text-bright)}
+
+/* TIMELINE */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0}
+.tl-item{background:var(--navy-light);border-radius:var(--radius-sm);padding:1.2rem;text-align:center;border-top:3px solid var(--blue);position:relative}
+.tl-item:nth-child(1){border-color:var(--green)}
+.tl-item:nth-child(2){border-color:var(--blue-light)}
+.tl-item:nth-child(3){border-color:var(--gold)}
+.tl-item:nth-child(4){border-color:var(--accent)}
+.tl-item .period{font-weight:700;font-size:1.1rem;margin-bottom:.3rem}
+.tl-item .dates{font-size:.75rem;color:var(--text-dim);margin-bottom:.5rem}
+.tl-item .rate{font-size:.8rem;color:var(--green)}
+
+/* ACCOUNTING ENTRY */
+.entry-box{background:var(--navy);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;font-family:'JetBrains Mono';font-size:.85rem;margin:.75rem 0;overflow-x:auto}
+.entry-row{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.entry-row:last-child{border:none}
+.entry-row .account{flex:1}
+.entry-row .debit,.entry-row .credit{width:100px;text-align:right}
+.entry-row .debit{color:var(--red)}
+.entry-row .credit{color:var(--green)}
+.entry-header{font-weight:700;color:var(--text-dim);font-size:.75rem;text-transform:uppercase;letter-spacing:1px}
+
+/* FLOW DIAGRAM */
+.flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.flow-step{background:var(--navy-light);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:.8rem;font-weight:500;text-align:center;min-width:140px}
+.flow-arrow{color:var(--accent);font-size:1.2rem;font-weight:700}
+
+/* INTERACTIVE EXERCISE */
+.exercise{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:1.5rem 0}
+.exercise h3{font-size:1.15rem;font-weight:700;color:var(--accent);margin-bottom:1rem}
+.exercise-data{background:var(--navy);border-radius:var(--radius-sm);padding:1.25rem;margin-bottom:1.5rem;font-size:.9rem;line-height:1.8}
+.exercise-data strong{color:var(--gold)}
+.step-group{margin-bottom:1.5rem}
+.step-label{font-weight:600;font-size:.95rem;margin-bottom:.5rem;color:var(--text-bright);display:flex;align-items:center;gap:.5rem}
+.step-label .step-num{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+.input-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.5rem 0}
+.input-row label{font-size:.85rem;color:var(--text-dim);min-width:120px}
+.calc-input{background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;color:var(--text-bright);font-family:'JetBrains Mono';font-size:.9rem;width:140px;outline:none;transition:.2s}
+.calc-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,53,.15)}
+.calc-input.correct{border-color:var(--green);background:rgba(0,214,143,.08)}
+.calc-input.wrong{border-color:var(--red);background:rgba(255,71,87,.08)}
+.hint{font-size:.75rem;color:var(--text-dim);font-style:italic;margin-top:.25rem}
+
+.btn{font-family:inherit;font-weight:600;border:none;border-radius:var(--radius-sm);padding:.65rem 1.5rem;cursor:pointer;font-size:.9rem;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-glow);transform:translateY(-1px)}
+.btn-secondary{background:var(--navy-light);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--text-dim)}
+
+.feedback{margin-top:1rem;padding:1rem;border-radius:var(--radius-sm);font-size:.9rem;display:none}
+.feedback.show{display:block;animation:fadeUp .3s ease}
+.feedback.success{background:rgba(0,214,143,.1);border:1px solid rgba(0,214,143,.3);color:var(--green)}
+.feedback.error{background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.3);color:var(--red)}
+.feedback.info{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);color:var(--blue-light)}
+
+/* VISUAL SCENARIO */
+.scenario-viz{display:flex;gap:1.5rem;margin:1.5rem 0;flex-wrap:wrap}
+.scenario-box{flex:1;min-width:250px;background:var(--navy-light);border-radius:var(--radius);padding:1.5rem;text-align:center;border-top:4px solid var(--border)}
+.scenario-box.deficit{border-color:var(--red)}
+.scenario-box.surplus{border-color:var(--green)}
+.scenario-box.exact{border-color:var(--gold)}
+.scenario-box .icon{font-size:2.5rem;margin-bottom:.75rem}
+.scenario-box h4{font-weight:700;margin-bottom:.5rem;font-size:1rem}
+.scenario-box p{font-size:.8rem;color:var(--text-dim);line-height:1.5}
+
+/* PROGRESS */
+.progress-bar{background:var(--navy);border-radius:20px;height:8px;margin:1rem 0;overflow:hidden}
+.progress-fill{height:100%;border-radius:20px;transition:width .5s ease;background:linear-gradient(90deg,var(--accent),var(--green))}
+
+/* SLIDER */
+.slider-container{margin:1rem 0}
+.slider-container label{font-size:.85rem;color:var(--text-dim);display:block;margin-bottom:.3rem}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:var(--navy-light);border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
+.slider-value{font-family:'JetBrains Mono';font-weight:600;color:var(--accent);font-size:1.1rem}
+
+/* TABLE */
+.comp-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius-sm);overflow:hidden;margin:1rem 0;font-size:.85rem}
+.comp-table th{background:var(--navy-mid);color:var(--text-bright);padding:.75rem;font-weight:600;text-align:left}
+.comp-table td{padding:.65rem .75rem;border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.comp-table tr:hover td{background:rgba(255,255,255,.04)}
+
+/* KEY MSG */
+.key-msg{background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(59,130,246,.08));border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0;font-size:.9rem;font-weight:500}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .top-bar{padding:0 1rem}
+  .nav-tabs{gap:2px}
+  .nav-tab{padding:.4rem .6rem;font-size:.75rem}
+  .scenario-viz{flex-direction:column}
+  .hero-cards{grid-template-columns:1fr}
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+}
+@media(max-width:480px){
+  .timeline{grid-template-columns:1fr}
+  .input-row{flex-direction:column;align-items:flex-start}
+  .calc-input{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">VA Master <span>Versements Anticipés</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('home')">Accueil</button>
+    <button class="nav-tab" onclick="showSection('theory')">Théorie</button>
+    <button class="nav-tab" onclick="showSection('compta')">Comptabilité</button>
+    <button class="nav-tab" onclick="showSection('exoC1')">Compta A</button>
+    <button class="nav-tab" onclick="showSection('exoC2')">Compta B</button>
+    <button class="nav-tab" onclick="showSection('exo1')">Calcul 1</button>
+    <button class="nav-tab" onclick="showSection('exo2')">Calcul 2</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===================== HOME ===================== -->
+<section id="home" class="active">
+  <div class="hero">
+    <h1>Les Versements Anticipés d'Impôts</h1>
+    <p>Comprends le mécanisme, maîtrise les écritures comptables, et calcule les pénalités comme un pro.</p>
+  </div>
+  <div class="hero-cards">
+    <div class="hero-card" onclick="showSection('theory')">
+      <div class="num">01</div>
+      <span class="badge badge-blue">Théorie</span>
+      <h3>Comprendre les VA</h3>
+      <p>Pourquoi les entreprises versent des acomptes d'impôts ? Quel est le calendrier ?</p>
+    </div>
+    <div class="hero-card" onclick="showSection('compta')">
+      <div class="num">02</div>
+      <span class="badge badge-green">Comptabilité</span>
+      <h3>Les écritures comptables</h3>
+      <p>Comptabilise un VA, puis ajuste en fin d'année. Visualise les 3 cas.</p>
+    </div>
+    <div class="hero-card" onclick="showSection('exoC1')">
+      <div class="num">03</div>
+      <span class="badge badge-green">Compta A</span>
+      <h3>Exercice : trop de VA</h3>
+      <p>L'impôt est inférieur aux VA versés. Comptabilise les écritures de l'année et l'ajustement.</p>
+    </div>
+    <div class="hero-card" onclick="showSection('exoC2')">
+      <div class="num">04</div>
+      <span class="badge badge-green">Compta B</span>
+      <h3>Exercice : pas assez de VA</h3>
+      <p>L'impôt est supérieur aux VA versés. Comptabilise les écritures et constate la dette.</p>
+    </div>
+    <div class="hero-card" onclick="showSection('exo1')">
+      <div class="num">05</div>
+      <span class="badge badge-orange">Calcul 1</span>
+      <h3>Calcul de la pénalité</h3>
+      <p>Majoration brute, réductions, supplément d'impôt. Calcul guidé pas à pas.</p>
+    </div>
+    <div class="hero-card" onclick="showSection('exo2')">
+      <div class="num">06</div>
+      <span class="badge badge-orange">Calcul 2</span>
+      <h3>Cas pratique avancé</h3>
+      <p>Un exercice complet avec des montants différents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THEORY ===================== -->
+<section id="theory">
+  <h2 class="section-title">Comprendre les Versements Anticipés</h2>
+  <p class="section-sub">Le mécanisme complet, de l'estimation à l'ajustement fiscal.</p>
+
+  <!-- VA vs PP -->
+  <div class="card">
+    <h3>🔄 VA vs Précompte Professionnel — Deux systèmes, un même objectif</h3>
+    <table class="comp-table">
+      <thead>
+        <tr><th style="width:22%">Question</th><th style="width:39%">Versements Anticipés (VA)</th><th style="width:39%">Précompte Professionnel</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>De quoi s'agit-il ?</strong></td><td>Avance volontaire sur l'impôt final. L'entreprise ou l'indépendant verse des acomptes en cours d'année.</td><td>Retenue obligatoire sur le salaire brut du travailleur, reversée au fisc par l'employeur.</td></tr>
+        <tr><td><strong>Obligatoire ?</strong></td><td style="color:var(--gold)">Non</td><td style="color:var(--green)">Oui</td></tr>
+        <tr><td><strong>Qui verse ?</strong></td><td>L'entreprise / l'indépendant, librement.</td><td>L'employeur, selon les barèmes légaux.</td></tr>
+        <tr><td><strong>Si insuffisant ?</strong></td><td style="color:var(--red)">Majoration d'impôt (pénalité)</td><td>Pas de pénalité, mais complément à payer à l'AER.</td></tr>
+        <tr><td><strong>Montant ?</strong></td><td>Estimation du bénéfice fiscal (approximation).</td><td>Calcul précis via barèmes officiels.</td></tr>
+      </tbody>
+    </table>
+    <div class="key-msg">💡 Le salarié est précompté automatiquement. L'entreprise et l'indépendant doivent anticiper eux-mêmes → c'est là qu'interviennent les VA.</div>
+  </div>
+
+  <!-- WHY -->
+  <div class="card">
+    <h3>⚠️ Pourquoi les VA vous concernent</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem">
+      <div style="background:var(--navy-light);padding:1rem;border-radius:var(--radius-sm);border-left:3px solid var(--red)">
+        <strong style="color:var(--red)">Pas de VA ?</strong><br><span style="font-size:.85rem;color:var(--text-dim)">= pénalité automatique (majoration d'impôts)</span>
+      </div>
+      <div style="background:var(--navy-light);padding:1rem;border-radius:var(--radius-sm);border-left:3px solid var(--green)">
+        <strong style="color:var(--green)">Faire des VA</strong><br><span style="font-size:.85rem;color:var(--text-dim)">= réduction des pénalités + meilleure trésorerie</span>
+      </div>
+      <div style="background:var(--navy-light);padding:1rem;border-radius:var(--radius-sm);border-left:3px solid var(--gold)">
+        <strong style="color:var(--gold)">Verser tôt</strong><br><span style="font-size:.85rem;color:var(--text-dim)">= bonification plus élevée (VA1 > VA4)</span>
+      </div>
+    </div>
+    <div class="key-msg">💡 Les VA ne sont pas obligatoires, mais ne pas en faire coûte cher.</div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="card">
+    <h3>🔁 Comment ça fonctionne ?</h3>
+    <div class="flow">
+      <div class="flow-step" style="border-color:var(--blue)">📊 L'entreprise<br>estime son impôt</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">💸 Elle verse<br>4 acomptes</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">📋 Fin d'année :<br>comparaison</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--green)">✅ Ajustement<br>comptable</div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="card">
+    <h3>📅 Calendrier des 4 périodes</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="period">VA1</div>
+        <div class="dates">01/01 → 10/04</div>
+        <div class="rate">Bonification : 9%<br><small>La plus élevée !</small></div>
+      </div>
+      <div class="tl-item">
+        <div class="period">VA2</div>
+        <div class="dates">11/04 → 10/07</div>
+        <div class="rate">Bonification : 7,5%</div>
+      </div>
+      <div class="tl-item">
+        <div class="period">VA3</div>
+        <div class="dates">11/07 → 10/10</div>
+        <div class="rate">Bonification : 6%</div>
+      </div>
+      <div class="tl-item">
+        <div class="period">VA4</div>
+        <div class="dates">11/10 → 20/12</div>
+        <div class="rate">Bonification : 4,5%<br><small>La plus faible</small></div>
+      </div>
+    </div>
+    <div class="key-msg">💡 Plus vous payez tôt, plus la bonification est importante ! Les taux exacts varient chaque année (SPF Finances).</div>
+  </div>
+
+  <!-- INTERACTIVE : IMPACT SLIDER -->
+  <div class="card">
+    <h3>🎮 Simulateur interactif — Impact des VA sur la pénalité</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Déplace les curseurs pour voir comment les VA réduisent ta pénalité. Impôt définitif fixé à 20.000 €, coefficient 102%, majoration 6,75%.</p>
+    <div class="slider-container">
+      <label>VA1 (bonif. 9%) : <span class="slider-value" id="sv1">0 €</span></label>
+      <input type="range" id="s1" min="0" max="20000" step="500" value="0" oninput="updateSim()">
+    </div>
+    <div class="slider-container">
+      <label>VA2 (bonif. 7,5%) : <span class="slider-value" id="sv2">0 €</span></label>
+      <input type="range" id="s2" min="0" max="20000" step="500" value="0" oninput="updateSim()">
+    </div>
+    <div class="slider-container">
+      <label>VA3 (bonif. 6%) : <span class="slider-value" id="sv3">0 €</span></label>
+      <input type="range" id="s3" min="0" max="20000" step="500" value="0" oninput="updateSim()">
+    </div>
+    <div class="slider-container">
+      <label>VA4 (bonif. 4,5%) : <span class="slider-value" id="sv4">0 €</span></label>
+      <input type="range" id="s4" min="0" max="20000" step="500" value="0" oninput="updateSim()">
+    </div>
+    <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+      <div style="background:var(--navy);padding:1rem;border-radius:var(--radius-sm);text-align:center">
+        <div style="font-size:.75rem;color:var(--text-dim)">Total VA</div>
+        <div id="simTotal" style="font-family:'JetBrains Mono';font-size:1.2rem;font-weight:700;color:var(--blue-light)">0 €</div>
+      </div>
+      <div style="background:var(--navy);padding:1rem;border-radius:var(--radius-sm);text-align:center">
+        <div style="font-size:.75rem;color:var(--text-dim)">Pénalité</div>
+        <div id="simPenalty" style="font-family:'JetBrains Mono';font-size:1.2rem;font-weight:700;color:var(--red)">1.377 €</div>
+      </div>
+      <div style="background:var(--navy);padding:1rem;border-radius:var(--radius-sm);text-align:center">
+        <div style="font-size:.75rem;color:var(--text-dim)">Économie</div>
+        <div id="simSaved" style="font-family:'JetBrains Mono';font-size:1.2rem;font-weight:700;color:var(--green)">0 €</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="simBar" style="width:0%"></div></div>
+    <div style="text-align:center;font-size:.8rem;color:var(--text-dim)" id="simMsg">Commence à verser pour réduire ta pénalité !</div>
+  </div>
+</section>
+
+<!-- ===================== COMPTA ===================== -->
+<section id="compta">
+  <h2 class="section-title">Les écritures comptables</h2>
+  <p class="section-sub">Du versement initial à l'ajustement de fin d'année.</p>
+
+  <!-- COMPTES -->
+  <div class="card">
+    <h3>📒 Les comptes du PCMN à connaître</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1rem">
+      <div style="background:var(--navy-light);padding:1.25rem;border-radius:var(--radius-sm);border-top:3px solid var(--red)">
+        <div style="font-size:.75rem;font-weight:700;color:var(--red);margin-bottom:.5rem">CHARGES (classe 6)</div>
+        <div style="font-size:.82rem;line-height:1.8">
+          <strong>6700</strong> — Impôts et précomptes dus ou versés<br>
+          <strong>6701</strong> — Excédent de versement d'impôts<br>
+          <strong>6702</strong> — Charges fiscales estimées
+        </div>
+      </div>
+      <div style="background:var(--navy-light);padding:1.25rem;border-radius:var(--radius-sm);border-top:3px solid var(--green)">
+        <div style="font-size:.75rem;font-weight:700;color:var(--green);margin-bottom:.5rem">ACTIF (classe 4)</div>
+        <div style="font-size:.82rem;line-height:1.8">
+          <strong>4120</strong> — Impôts et précomptes estimés à récupérer
+        </div>
+      </div>
+      <div style="background:var(--navy-light);padding:1.25rem;border-radius:var(--radius-sm);border-top:3px solid var(--blue)">
+        <div style="font-size:.75rem;font-weight:700;color:var(--blue);margin-bottom:.5rem">PASSIF (classe 4)</div>
+        <div style="font-size:.82rem;line-height:1.8">
+          <strong>4500</strong> — Dettes fiscales estimées
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉCRITURE VA -->
+  <div class="card">
+    <h3>✏️ Écriture d'un versement anticipé</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Journal financier — identique pour chaque VA effectué durant l'année.</p>
+    <div class="entry-box">
+      <div class="entry-row entry-header"><span class="account">Compte</span><span class="debit">Débit</span><span class="credit">Crédit</span></div>
+      <div class="entry-row"><span class="account">6700 Impôts et précomptes dus ou versés</span><span class="debit">X €</span><span class="credit"></span></div>
+      <div class="entry-row"><span class="account">5500 Banque</span><span class="debit"></span><span class="credit">X €</span></div>
+    </div>
+    <div class="key-msg">💡 On débite la charge (6700) et on crédite la banque (5500). L'argent sort pour payer l'impôt par anticipation.</div>
+  </div>
+
+  <!-- 3 SCENARIOS -->
+  <div class="card">
+    <h3>📊 Ajustement de fin d'année — Les 3 scénarios</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1.5rem">En fin d'exercice, on compare le total des VA versés à l'impôt estimé. Clique sur chaque cas pour voir l'écriture.</p>
+
+    <div class="scenario-viz">
+      <div class="scenario-box deficit" onclick="showScenario('deficit')" style="cursor:pointer">
+        <div class="icon">🔴</div>
+        <h4>Impôt > VA</h4>
+        <p>Il manque de l'argent. On constate une dette fiscale estimée.</p>
+      </div>
+      <div class="scenario-box surplus" onclick="showScenario('surplus')" style="cursor:pointer">
+        <div class="icon">🟢</div>
+        <h4>Impôt < VA</h4>
+        <p>On a trop payé. On constate une créance à récupérer.</p>
+      </div>
+      <div class="scenario-box exact" onclick="showScenario('exact')" style="cursor:pointer">
+        <div class="icon">🏆</div>
+        <h4>Impôt = VA</h4>
+        <p>Estimation parfaite ! Aucune écriture nécessaire.</p>
+      </div>
+    </div>
+
+    <div id="scenario-detail"></div>
+  </div>
+
+  <!-- INTERACTIVE COMPTA -->
+  <div class="card">
+    <h3>🎮 Mini-exercice interactif — Quelle écriture ?</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Réponds aux questions pour vérifier ta compréhension.</p>
+    <div id="quizCompta"></div>
+  </div>
+</section>
+
+<!-- ===================== EXO COMPTA A : TROP DE VA ===================== -->
+<section id="exoC1">
+  <h2 class="section-title">Exercice Comptable A — Trop de VA versés</h2>
+  <p class="section-sub">L'entreprise a versé plus de VA que l'impôt estimé. Comptabilise toutes les écritures de l'année.</p>
+
+  <div class="exercise">
+    <h3>📋 Énoncé</h3>
+    <div class="exercise-data">
+      La société <strong>ALPHA SRL</strong> effectue les versements anticipés suivants durant l'exercice 20N1 :<br><br>
+      <strong>10 mars</strong> : VA1 = <strong>12.000 €</strong> par virement bancaire<br>
+      <strong>25 juin</strong> : VA2 = <strong>10.000 €</strong> par virement bancaire<br>
+      <strong>15 septembre</strong> : VA3 = <strong>8.000 €</strong> par virement bancaire<br>
+      <strong>5 décembre</strong> : VA4 = <strong>5.000 €</strong> par virement bancaire<br><br>
+      <strong>Total VA versés = 35.000 €</strong><br><br>
+      Au 31/12/N1, l'impôt estimé pour l'exercice s'élève à <strong>28.000 €</strong>.<br>
+      <span style="color:var(--green);font-weight:600">→ L'entreprise a trop versé : 35.000 − 28.000 = 7.000 € d'excédent</span>
+    </div>
+
+    <h3 style="margin-top:1.5rem">✏️ Étape 1 — Écritures des 4 versements anticipés</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Pour chaque VA, complète le numéro de compte au débit, au crédit, et le montant. Journal financier.</p>
+
+    <div id="ecA-va">
+    <!-- VA1 -->
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem">VA1 — 10 mars — 12.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cA1d" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA1dm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cA1c" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA1cm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+    <!-- VA2 -->
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem">VA2 — 25 juin — 10.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cA2d" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA2dm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cA2c" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA2cm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+    <!-- VA3 -->
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem">VA3 — 15 septembre — 8.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cA3d" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA3dm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cA3c" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA3cm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+    <!-- VA4 -->
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem">VA4 — 5 décembre — 5.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cA4d" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA4dm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cA4c" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cA4cm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+    </div>
+
+    <h3 style="margin-top:1.5rem">✏️ Étape 2 — Écriture d'ajustement au 31/12/N1</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">L'impôt estimé (28.000 €) est <strong style="color:var(--green)">inférieur</strong> au total des VA (35.000 €). Il y a un excédent de 7.000 €.</p>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Journal des opérations diverses. Quel compte débites-tu ? Quel compte crédites-tu ?</p>
+
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--green);font-weight:600;margin-bottom:.5rem">Ajustement — Excédent de VA — 7.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cAajD" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cAajDm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cAajC" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cAajCm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+
+    <h3 style="margin-top:1.5rem">❓ Question de compréhension</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">Pourquoi crédite-t-on le compte 6701 et pas le compte 6700 ?</p>
+    <div id="cAquizWrap">
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCaQuiz(0)">A. Parce que le 6700 est réservé aux versements anticipés eux-mêmes, tandis que le 6701 constate la réduction de charge liée à l'excédent</button>
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCaQuiz(1)">B. Parce que le 6701 est un compte de bilan</button>
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCaQuiz(2)">C. Parce que le 6700 ne peut jamais être crédité</button>
+    </div>
+    <div class="feedback" id="fbCaQuiz"></div>
+
+    <div style="margin-top:1.5rem">
+      <button class="btn btn-primary" onclick="checkExoCA()">Vérifier mes écritures</button>
+      <button class="btn btn-secondary" onclick="showSolCA()" style="margin-left:.5rem">Voir la solution</button>
+    </div>
+    <div class="feedback" id="fbCA"></div>
+  </div>
+</section>
+
+<!-- ===================== EXO COMPTA B : PAS ASSEZ DE VA ===================== -->
+<section id="exoC2">
+  <h2 class="section-title">Exercice Comptable B — VA insuffisants</h2>
+  <p class="section-sub">L'entreprise n'a pas versé assez de VA. Comptabilise les écritures et l'ajustement de fin d'année.</p>
+
+  <div class="exercise">
+    <h3>📋 Énoncé</h3>
+    <div class="exercise-data">
+      La société <strong>BETA SRL</strong> effectue les versements anticipés suivants durant l'exercice 20N1 :<br><br>
+      <strong>5 avril</strong> : VA1 = <strong>6.000 €</strong> par virement bancaire<br>
+      <strong>30 juin</strong> : VA2 = <strong>4.000 €</strong> par virement bancaire<br>
+      <em>Aucun VA3 ni VA4 effectué.</em><br><br>
+      <strong>Total VA versés = 10.000 €</strong><br><br>
+      Au 31/12/N1, l'impôt estimé pour l'exercice s'élève à <strong>18.000 €</strong>.<br>
+      <span style="color:var(--red);font-weight:600">→ L'entreprise n'a pas assez versé : 18.000 − 10.000 = 8.000 € de déficit</span>
+    </div>
+
+    <h3 style="margin-top:1.5rem">✏️ Étape 1 — Écritures des versements anticipés</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Seulement 2 VA effectués cette année. Journal financier.</p>
+
+    <!-- VA1 -->
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem">VA1 — 5 avril — 6.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cB1d" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cB1dm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cB1c" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cB1cm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+    <!-- VA2 -->
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem">VA2 — 30 juin — 4.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cB2d" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cB2dm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cB2c" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cB2cm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+
+    <h3 style="margin-top:1.5rem">✏️ Étape 2 — Écriture d'ajustement au 31/12/N1</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">L'impôt estimé (18.000 €) est <strong style="color:var(--red)">supérieur</strong> au total des VA (10.000 €). Il manque 8.000 €.</p>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Journal des opérations diverses. Quelle écriture passes-tu ?</p>
+
+    <div style="background:var(--navy);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.8rem;color:var(--red);font-weight:600;margin-bottom:.5rem">Ajustement — Insuffisance de VA — 8.000 €</div>
+      <div class="input-row"><label>Compte au débit :</label><input type="text" class="calc-input" id="cBajD" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cBajDm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+      <div class="input-row"><label>Compte au crédit :</label><input type="text" class="calc-input" id="cBajC" placeholder="N° compte" style="width:100px"><input type="text" class="calc-input" id="cBajCm" placeholder="Montant" style="width:100px"><span style="font-size:.85rem;color:var(--text-dim)">€</span></div>
+    </div>
+
+    <h3 style="margin-top:1.5rem">❓ Questions de compréhension</h3>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.75rem">Sélectionne la bonne réponse :</p>
+    <p style="font-size:.9rem;font-weight:600;margin-bottom:.5rem">1. Le compte 4500 « Dettes fiscales estimées » apparaît :</p>
+    <div id="cBquiz1Wrap">
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCbQuiz1(0)">A. Au bilan, à l'actif</button>
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCbQuiz1(1)">B. Au bilan, au passif (dettes à court terme)</button>
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCbQuiz1(2)">C. Au compte de résultats, dans les charges</button>
+    </div>
+    <div class="feedback" id="fbCbQ1"></div>
+
+    <p style="font-size:.9rem;font-weight:600;margin-bottom:.5rem;margin-top:1rem">2. Le compte 6702 « Charges fiscales estimées » :</p>
+    <div id="cBquiz2Wrap">
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCbQuiz2(0)">A. Diminue le résultat de l'exercice (c'est une charge supplémentaire)</button>
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCbQuiz2(1)">B. Augmente le résultat de l'exercice</button>
+      <button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerCbQuiz2(2)">C. N'a aucun impact sur le résultat</button>
+    </div>
+    <div class="feedback" id="fbCbQ2"></div>
+
+    <div style="margin-top:1.5rem">
+      <button class="btn btn-primary" onclick="checkExoCB()">Vérifier mes écritures</button>
+      <button class="btn btn-secondary" onclick="showSolCB()" style="margin-left:.5rem">Voir la solution</button>
+    </div>
+    <div class="feedback" id="fbCB"></div>
+  </div>
+</section>
+
+<!-- ===================== EXO 1 ===================== -->
+<section id="exo1">
+  <h2 class="section-title">Exercice 1 — Calcul de la pénalité (Société)</h2>
+  <p class="section-sub">Calcul guidé pas à pas. Complète chaque étape.</p>
+
+  <div class="exercise">
+    <h3>📋 Données de l'exercice</h3>
+    <div class="exercise-data">
+      <strong>Impôt définitif</strong> = 18.500 €<br>
+      <strong>VA1</strong> = 4.000 € &nbsp;|&nbsp; <strong>VA2</strong> = 5.000 € &nbsp;|&nbsp; <strong>VA3</strong> = 2.000 € &nbsp;|&nbsp; <strong>VA4</strong> = 3.000 €<br>
+      <strong>Total VA</strong> = 14.000 €<br><br>
+      <strong>Coefficient</strong> = 102% &nbsp;|&nbsp; <strong>Majoration globale</strong> = 6,75%<br>
+      <strong>Bonifications</strong> : VA1 = 9% | VA2 = 7,5% | VA3 = 6% | VA4 = 4,5%
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">1</span> Majoration brute</div>
+      <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">Formule : Impôt définitif × coefficient × taux de majoration globale</p>
+      <div class="input-row">
+        <label>18.500 × 102% × 6,75% =</label>
+        <input type="text" class="calc-input" id="e1s1" placeholder="?">
+        <span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="hint">Calcul : 18.500 × 1,02 × 0,0675</div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">2</span> Réductions de majoration</div>
+      <div class="input-row">
+        <label>VA1 : 4.000 × 9% =</label>
+        <input type="text" class="calc-input" id="e1s2a" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>VA2 : 5.000 × 7,5% =</label>
+        <input type="text" class="calc-input" id="e1s2b" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>VA3 : 2.000 × 6% =</label>
+        <input type="text" class="calc-input" id="e1s2c" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>VA4 : 3.000 × 4,5% =</label>
+        <input type="text" class="calc-input" id="e1s2d" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>Total réductions =</label>
+        <input type="text" class="calc-input" id="e1s2t" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">3</span> Supplément d'impôt</div>
+      <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">Majoration brute − Total réductions</p>
+      <div class="input-row">
+        <label>Supplément =</label>
+        <input type="text" class="calc-input" id="e1s3" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">4</span> Impôt total dû</div>
+      <div class="input-row">
+        <label>18.500 + supplément =</label>
+        <input type="text" class="calc-input" id="e1s4" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">5</span> Reste à payer au fisc</div>
+      <div class="input-row">
+        <label>Impôt total − VA versés =</label>
+        <input type="text" class="calc-input" id="e1s5" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="checkExo1()">Vérifier mes réponses</button>
+    <button class="btn btn-secondary" onclick="showSolutionExo1()" style="margin-left:.5rem">Voir la solution</button>
+    <div class="feedback" id="fb1"></div>
+  </div>
+</section>
+
+<!-- ===================== EXO 2 ===================== -->
+<section id="exo2">
+  <h2 class="section-title">Exercice 2 — Cas pratique avancé (Société)</h2>
+  <p class="section-sub">Nouvelles données, même méthode. À toi de jouer !</p>
+
+  <div class="exercise">
+    <h3>📋 Données de l'exercice</h3>
+    <div class="exercise-data">
+      <strong>Impôt définitif</strong> = 32.000 €<br>
+      <strong>VA1</strong> = 10.000 € &nbsp;|&nbsp; <strong>VA2</strong> = 6.000 € &nbsp;|&nbsp; <strong>VA3</strong> = 4.000 € &nbsp;|&nbsp; <strong>VA4</strong> = 0 €<br>
+      <strong>Total VA</strong> = 20.000 €<br><br>
+      <strong>Coefficient</strong> = 102% &nbsp;|&nbsp; <strong>Majoration globale</strong> = 6,75%<br>
+      <strong>Bonifications</strong> : VA1 = 9% | VA2 = 7,5% | VA3 = 6% | VA4 = 4,5%
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">1</span> Majoration brute</div>
+      <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">32.000 × 102% × 6,75%</p>
+      <div class="input-row">
+        <label>Majoration brute =</label>
+        <input type="text" class="calc-input" id="e2s1" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">2</span> Réductions de majoration</div>
+      <div class="input-row">
+        <label>VA1 : 10.000 × 9% =</label>
+        <input type="text" class="calc-input" id="e2s2a" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>VA2 : 6.000 × 7,5% =</label>
+        <input type="text" class="calc-input" id="e2s2b" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>VA3 : 4.000 × 6% =</label>
+        <input type="text" class="calc-input" id="e2s2c" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>VA4 : 0 × 4,5% =</label>
+        <input type="text" class="calc-input" id="e2s2d" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="input-row">
+        <label>Total réductions =</label>
+        <input type="text" class="calc-input" id="e2s2t" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">3</span> Supplément d'impôt</div>
+      <div class="input-row">
+        <label>Supplément =</label>
+        <input type="text" class="calc-input" id="e2s3" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">4</span> Impôt total dû</div>
+      <div class="input-row">
+        <label>32.000 + supplément =</label>
+        <input type="text" class="calc-input" id="e2s4" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-group">
+      <div class="step-label"><span class="step-num">5</span> Reste à payer au fisc</div>
+      <div class="input-row">
+        <label>Impôt total − VA versés =</label>
+        <input type="text" class="calc-input" id="e2s5" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+    </div>
+
+    <!-- BONUS -->
+    <div class="step-group" style="background:var(--navy);padding:1.25rem;border-radius:var(--radius-sm)">
+      <div class="step-label"><span class="step-num" style="background:var(--gold);color:var(--navy)">⭐</span> Question bonus</div>
+      <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.5rem">Sans aucun VA, quelle aurait été la pénalité totale ?</p>
+      <div class="input-row">
+        <label>Pénalité sans VA =</label>
+        <input type="text" class="calc-input" id="e2bonus" placeholder="?"><span style="font-size:.85rem;color:var(--text-dim)">€</span>
+      </div>
+      <div class="hint">C'est simplement la majoration brute (pas de réductions si aucun VA).</div>
+    </div>
+
+    <button class="btn btn-primary" onclick="checkExo2()">Vérifier mes réponses</button>
+    <button class="btn btn-secondary" onclick="showSolutionExo2()" style="margin-left:.5rem">Voir la solution</button>
+    <div class="feedback" id="fb2"></div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+// === NAVIGATION ===
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>{
+    const ids=['home','theory','compta','exoC1','exoC2','exo1','exo2'];
+    t.classList.toggle('active',ids[i]===id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// === SIMULATOR ===
+function updateSim(){
+  const v1=+document.getElementById('s1').value;
+  const v2=+document.getElementById('s2').value;
+  const v3=+document.getElementById('s3').value;
+  const v4=+document.getElementById('s4').value;
+  document.getElementById('sv1').textContent=fmt(v1);
+  document.getElementById('sv2').textContent=fmt(v2);
+  document.getElementById('sv3').textContent=fmt(v3);
+  document.getElementById('sv4').textContent=fmt(v4);
+
+  const tax=20000;
+  const majBrute=tax*1.02*0.0675;
+  const red=v1*0.09+v2*0.075+v3*0.06+v4*0.045;
+  const penalty=Math.max(0,majBrute-red);
+  const total=v1+v2+v3+v4;
+  const saved=majBrute-penalty;
+  const pct=Math.min(100,(saved/majBrute)*100);
+
+  document.getElementById('simTotal').textContent=fmt(total);
+  document.getElementById('simPenalty').textContent=fmt(round2(penalty));
+  document.getElementById('simSaved').textContent=fmt(round2(saved));
+  document.getElementById('simBar').style.width=pct+'%';
+
+  let msg='Commence à verser pour réduire ta pénalité !';
+  if(penalty===0) msg='🎉 Bravo ! Pénalité réduite à zéro !';
+  else if(pct>50) msg='👍 Bonne réduction ! Continue pour éliminer la pénalité.';
+  else if(pct>0) msg='C\'est un début, chaque euro compte !';
+  document.getElementById('simMsg').textContent=msg;
+}
+
+// === SCENARIOS ===
+function showScenario(type){
+  const el=document.getElementById('scenario-detail');
+  if(type==='deficit'){
+    el.innerHTML=`
+      <div class="card" style="border-color:var(--red);margin-top:1rem">
+        <h3 style="color:var(--red)">Cas 1 : Impôt estimé > Total VA — Il manque de l'argent</h3>
+        <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Exemple : VA totaux = 45.000 € | Impôt estimé = 50.000 € → écriture pour <strong style="color:var(--red)">5.000 €</strong></p>
+        <div class="entry-box">
+          <div class="entry-row entry-header"><span class="account">Compte</span><span class="debit">Débit</span><span class="credit">Crédit</span></div>
+          <div class="entry-row"><span class="account">6702 Charges fiscales estimées</span><span class="debit">5.000 €</span><span class="credit"></span></div>
+          <div class="entry-row"><span class="account">4500 Dettes fiscales estimées</span><span class="debit"></span><span class="credit">5.000 €</span></div>
+        </div>
+        <div class="key-msg">💡 On augmente la charge (6702 au débit) et on constate une dette envers le fisc (4500 au crédit).</div>
+      </div>`;
+  }else if(type==='surplus'){
+    el.innerHTML=`
+      <div class="card" style="border-color:var(--green);margin-top:1rem">
+        <h3 style="color:var(--green)">Cas 2 : Impôt estimé < Total VA — On a trop payé</h3>
+        <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:1rem">Exemple : VA totaux = 45.000 € | Impôt estimé = 30.000 € → écriture pour <strong style="color:var(--green)">15.000 €</strong></p>
+        <div class="entry-box">
+          <div class="entry-row entry-header"><span class="account">Compte</span><span class="debit">Débit</span><span class="credit">Crédit</span></div>
+          <div class="entry-row"><span class="account">4120 Impôts estimés à récupérer</span><span class="debit">15.000 €</span><span class="credit"></span></div>
+          <div class="entry-row"><span class="account">6701 Excédent de versement d'impôts</span><span class="debit"></span><span class="credit">15.000 €</span></div>
+        </div>
+        <div class="key-msg">💡 On constate une créance (4120 au débit) et on réduit la charge (6701 au crédit = produit).</div>
+      </div>`;
+  }else{
+    el.innerHTML=`
+      <div class="card" style="border-color:var(--gold);margin-top:1rem">
+        <h3 style="color:var(--gold)">Cas 3 : Impôt estimé = Total VA — Parfait !</h3>
+        <p style="font-size:.9rem;margin:1.5rem 0;text-align:center">🏆 Aucune écriture nécessaire. Estimation parfaite !</p>
+        <div class="key-msg">💡 Situation idéale mais rare en pratique. Les ajustements sont la norme.</div>
+      </div>`;
+  }
+}
+
+// === QUIZ COMPTA ===
+const quizData=[
+  {q:"L'entreprise effectue un VA de 8.000 €. Quel compte est débité ?",opts:["5500 Banque","6700 Impôts dus ou versés","4500 Dettes fiscales","6702 Charges fiscales estimées"],correct:1,explain:"On débite 6700 (charge d'impôt) et on crédite 5500 (banque)."},
+  {q:"En fin d'année, l'impôt estimé (25.000 €) est supérieur aux VA versés (20.000 €). Quel compte est crédité pour l'ajustement ?",opts:["6701 Excédent de versement","4120 Impôts à récupérer","4500 Dettes fiscales estimées","5500 Banque"],correct:2,explain:"On crédite 4500 (dette envers le fisc) et on débite 6702 (charge fiscale estimée)."},
+  {q:"L'entreprise a versé 40.000 € de VA mais l'impôt estimé n'est que de 28.000 €. Quel montant enregistre-t-on ?",opts:["40.000 €","28.000 €","12.000 €","68.000 €"],correct:2,explain:"La différence : 40.000 − 28.000 = 12.000 €. On débite 4120 et on crédite 6701."},
+  {q:"Dans le cas d'un excédent de VA, le compte 6701 est :",opts:["Débité (charge)","Crédité (réduction de charge)","Non utilisé","Débité puis crédité"],correct:1,explain:"Le 6701 est crédité : il réduit la charge fiscale globale (c'est un produit comptable)."}
+];
+let quizIdx=0,quizScore=0;
+function renderQuiz(){
+  const el=document.getElementById('quizCompta');
+  if(quizIdx>=quizData.length){
+    el.innerHTML=`<div style="text-align:center;padding:2rem"><div style="font-size:2rem;margin-bottom:.5rem">${quizScore===quizData.length?'🏆':'👏'}</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-bright)">Score : ${quizScore} / ${quizData.length}</div><button class="btn btn-primary" onclick="quizIdx=0;quizScore=0;renderQuiz()" style="margin-top:1rem">Recommencer</button></div>`;
+    return;
+  }
+  const q=quizData[quizIdx];
+  let html=`<div style="font-size:.8rem;color:var(--text-dim);margin-bottom:.5rem">Question ${quizIdx+1}/${quizData.length}</div>`;
+  html+=`<p style="font-weight:600;margin-bottom:1rem">${q.q}</p>`;
+  q.opts.forEach((o,i)=>{
+    html+=`<button class="btn btn-secondary" style="display:block;width:100%;text-align:left;margin-bottom:.5rem" onclick="answerQuiz(${i})">${o}</button>`;
+  });
+  html+=`<div class="feedback" id="quizFb"></div>`;
+  el.innerHTML=html;
+}
+function answerQuiz(i){
+  const q=quizData[quizIdx];
+  const fb=document.getElementById('quizFb');
+  if(i===q.correct){
+    quizScore++;
+    fb.className='feedback show success';
+    fb.textContent='✅ Correct ! '+q.explain;
+  }else{
+    fb.className='feedback show error';
+    fb.textContent='❌ Incorrect. '+q.explain;
+  }
+  setTimeout(()=>{quizIdx++;renderQuiz()},2500);
+}
+renderQuiz();
+
+// === EXERCISE CHECKING ===
+function parse(v){return parseFloat(v.replace(/\s/g,'').replace(',','.'))||0}
+function round2(n){return Math.round(n*100)/100}
+function fmt(n){return n.toLocaleString('fr-BE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+
+function checkFields(fields,answers){
+  let all=true;
+  fields.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    const v=parse(el.value);
+    const correct=round2(answers[i]);
+    if(Math.abs(v-correct)<0.02){el.classList.add('correct');el.classList.remove('wrong')}
+    else{el.classList.add('wrong');el.classList.remove('correct');all=false}
+  });
+  return all;
+}
+
+// EXO 1
+const e1answers=[
+  18500*1.02*0.0675, // 1273.725
+  4000*0.09,         // 360
+  5000*0.075,        // 375
+  2000*0.06,         // 120
+  3000*0.045,        // 135
+  360+375+120+135,   // 990
+  18500*1.02*0.0675-990, // 283.725 → 283.73
+  18500+18500*1.02*0.0675-990, // 18783.725
+  18500+18500*1.02*0.0675-990-14000 // 4783.725
+];
+function checkExo1(){
+  const ids=['e1s1','e1s2a','e1s2b','e1s2c','e1s2d','e1s2t','e1s3','e1s4','e1s5'];
+  const ok=checkFields(ids,e1answers);
+  const fb=document.getElementById('fb1');
+  if(ok){fb.className='feedback show success';fb.innerHTML='🎉 Parfait ! Toutes les réponses sont correctes.<br>Sans aucun VA, la pénalité aurait été de '+fmt(round2(e1answers[0]))+'. Grâce aux VA, elle est réduite à '+fmt(round2(e1answers[6]))+'.'}
+  else{fb.className='feedback show error';fb.textContent='Certaines réponses sont incorrectes (en rouge). Corrige-les et réessaie.'}
+}
+function showSolutionExo1(){
+  const ids=['e1s1','e1s2a','e1s2b','e1s2c','e1s2d','e1s2t','e1s3','e1s4','e1s5'];
+  ids.forEach((id,i)=>{const el=document.getElementById(id);el.value=round2(e1answers[i]).toFixed(2).replace('.',',');el.classList.add('correct');el.classList.remove('wrong')});
+  const fb=document.getElementById('fb1');
+  fb.className='feedback show info';
+  fb.textContent='Solution affichée. Prends le temps de comprendre chaque étape.';
+}
+
+// EXO 2
+const e2answers=[
+  32000*1.02*0.0675,
+  10000*0.09,
+  6000*0.075,
+  4000*0.06,
+  0,
+  10000*0.09+6000*0.075+4000*0.06,
+  32000*1.02*0.0675-(10000*0.09+6000*0.075+4000*0.06),
+  32000+32000*1.02*0.0675-(10000*0.09+6000*0.075+4000*0.06),
+  32000+32000*1.02*0.0675-(10000*0.09+6000*0.075+4000*0.06)-20000,
+  32000*1.02*0.0675 // bonus
+];
+function checkExo2(){
+  const ids=['e2s1','e2s2a','e2s2b','e2s2c','e2s2d','e2s2t','e2s3','e2s4','e2s5','e2bonus'];
+  const ok=checkFields(ids,e2answers);
+  const fb=document.getElementById('fb2');
+  if(ok){fb.className='feedback show success';fb.innerHTML='🎉 Excellent ! Toutes les réponses sont correctes.<br>L\'entreprise a économisé '+fmt(round2(e2answers[5]))+' de pénalité grâce à ses versements anticipés.'}
+  else{fb.className='feedback show error';fb.textContent='Certaines réponses sont incorrectes (en rouge). Corrige-les et réessaie.'}
+}
+function showSolutionExo2(){
+  const ids=['e2s1','e2s2a','e2s2b','e2s2c','e2s2d','e2s2t','e2s3','e2s4','e2s5','e2bonus'];
+  ids.forEach((id,i)=>{const el=document.getElementById(id);el.value=round2(e2answers[i]).toFixed(2).replace('.',',');el.classList.add('correct');el.classList.remove('wrong')});
+  const fb=document.getElementById('fb2');
+  fb.className='feedback show info';
+  fb.textContent='Solution affichée. Compare avec tes calculs pour identifier tes erreurs.';
+}
+
+// === EXO COMPTA A (surplus) ===
+function checkAcct(id,expected){
+  const el=document.getElementById(id);
+  const v=el.value.trim().replace(/\s/g,'');
+  if(v===String(expected)){el.classList.add('correct');el.classList.remove('wrong');return true}
+  else{el.classList.add('wrong');el.classList.remove('correct');return false}
+}
+function checkMontant(id,expected){
+  const el=document.getElementById(id);
+  const v=parse(el.value);
+  if(Math.abs(v-expected)<0.02){el.classList.add('correct');el.classList.remove('wrong');return true}
+  else{el.classList.add('wrong');el.classList.remove('correct');return false}
+}
+function checkExoCA(){
+  let ok=true;
+  // VA1-4: debit 6700, credit 5500
+  [{d:'cA1d',dm:'cA1dm',c:'cA1c',cm:'cA1cm',m:12000},
+   {d:'cA2d',dm:'cA2dm',c:'cA2c',cm:'cA2cm',m:10000},
+   {d:'cA3d',dm:'cA3dm',c:'cA3c',cm:'cA3cm',m:8000},
+   {d:'cA4d',dm:'cA4dm',c:'cA4c',cm:'cA4cm',m:5000}].forEach(r=>{
+    if(!checkAcct(r.d,'6700'))ok=false;
+    if(!checkMontant(r.dm,r.m))ok=false;
+    if(!checkAcct(r.c,'5500'))ok=false;
+    if(!checkMontant(r.cm,r.m))ok=false;
+  });
+  // Ajustement: debit 4120, credit 6701, 7000
+  if(!checkAcct('cAajD','4120'))ok=false;
+  if(!checkMontant('cAajDm',7000))ok=false;
+  if(!checkAcct('cAajC','6701'))ok=false;
+  if(!checkMontant('cAajCm',7000))ok=false;
+  const fb=document.getElementById('fbCA');
+  if(ok){fb.className='feedback show success';fb.innerHTML='🎉 Parfait ! Toutes les écritures sont correctes.<br>Tu as bien compris : quand les VA sont supérieurs à l\'impôt estimé, on débite 4120 (créance) et on crédite 6701 (réduction de charge).'}
+  else{fb.className='feedback show error';fb.textContent='Certaines réponses sont incorrectes (en rouge). Corrige-les et réessaie.'}
+}
+function showSolCA(){
+  [{d:'cA1d',dm:'cA1dm',c:'cA1c',cm:'cA1cm',m:12000},
+   {d:'cA2d',dm:'cA2dm',c:'cA2c',cm:'cA2cm',m:10000},
+   {d:'cA3d',dm:'cA3dm',c:'cA3c',cm:'cA3cm',m:8000},
+   {d:'cA4d',dm:'cA4dm',c:'cA4c',cm:'cA4cm',m:5000}].forEach(r=>{
+    document.getElementById(r.d).value='6700';document.getElementById(r.d).classList.add('correct');
+    document.getElementById(r.dm).value=r.m;document.getElementById(r.dm).classList.add('correct');
+    document.getElementById(r.c).value='5500';document.getElementById(r.c).classList.add('correct');
+    document.getElementById(r.cm).value=r.m;document.getElementById(r.cm).classList.add('correct');
+  });
+  document.getElementById('cAajD').value='4120';document.getElementById('cAajD').classList.add('correct');
+  document.getElementById('cAajDm').value='7000';document.getElementById('cAajDm').classList.add('correct');
+  document.getElementById('cAajC').value='6701';document.getElementById('cAajC').classList.add('correct');
+  document.getElementById('cAajCm').value='7000';document.getElementById('cAajCm').classList.add('correct');
+  const fb=document.getElementById('fbCA');
+  fb.className='feedback show info';
+  fb.innerHTML='Solution affichée.<br>• VA : D 6700 / C 5500<br>• Ajustement (excédent) : D 4120 « Impôts estimés à récupérer » / C 6701 « Excédent de versement d\'impôts » pour 7.000 €';
+}
+function answerCaQuiz(i){
+  const fb=document.getElementById('fbCaQuiz');
+  if(i===0){fb.className='feedback show success';fb.textContent='✅ Correct ! Le 6700 enregistre les versements effectués. Le 6701 constate l\'excédent, qui réduit la charge fiscale globale.'}
+  else{fb.className='feedback show error';fb.textContent='❌ Incorrect. Le 6701 est un compte de charges (classe 6) crédité pour réduire la charge fiscale. Le 6700 est réservé aux versements eux-mêmes.'}
+}
+
+// === EXO COMPTA B (insuffisance) ===
+function checkExoCB(){
+  let ok=true;
+  [{d:'cB1d',dm:'cB1dm',c:'cB1c',cm:'cB1cm',m:6000},
+   {d:'cB2d',dm:'cB2dm',c:'cB2c',cm:'cB2cm',m:4000}].forEach(r=>{
+    if(!checkAcct(r.d,'6700'))ok=false;
+    if(!checkMontant(r.dm,r.m))ok=false;
+    if(!checkAcct(r.c,'5500'))ok=false;
+    if(!checkMontant(r.cm,r.m))ok=false;
+  });
+  if(!checkAcct('cBajD','6702'))ok=false;
+  if(!checkMontant('cBajDm',8000))ok=false;
+  if(!checkAcct('cBajC','4500'))ok=false;
+  if(!checkMontant('cBajCm',8000))ok=false;
+  const fb=document.getElementById('fbCB');
+  if(ok){fb.className='feedback show success';fb.innerHTML='🎉 Parfait ! Toutes les écritures sont correctes.<br>Quand les VA sont insuffisants, on débite 6702 (charge fiscale estimée) et on crédite 4500 (dette fiscale estimée).'}
+  else{fb.className='feedback show error';fb.textContent='Certaines réponses sont incorrectes (en rouge). Corrige-les et réessaie.'}
+}
+function showSolCB(){
+  [{d:'cB1d',dm:'cB1dm',c:'cB1c',cm:'cB1cm',m:6000},
+   {d:'cB2d',dm:'cB2dm',c:'cB2c',cm:'cB2cm',m:4000}].forEach(r=>{
+    document.getElementById(r.d).value='6700';document.getElementById(r.d).classList.add('correct');
+    document.getElementById(r.dm).value=r.m;document.getElementById(r.dm).classList.add('correct');
+    document.getElementById(r.c).value='5500';document.getElementById(r.c).classList.add('correct');
+    document.getElementById(r.cm).value=r.m;document.getElementById(r.cm).classList.add('correct');
+  });
+  document.getElementById('cBajD').value='6702';document.getElementById('cBajD').classList.add('correct');
+  document.getElementById('cBajDm').value='8000';document.getElementById('cBajDm').classList.add('correct');
+  document.getElementById('cBajC').value='4500';document.getElementById('cBajC').classList.add('correct');
+  document.getElementById('cBajCm').value='8000';document.getElementById('cBajCm').classList.add('correct');
+  const fb=document.getElementById('fbCB');
+  fb.className='feedback show info';
+  fb.innerHTML='Solution affichée.<br>• VA : D 6700 / C 5500<br>• Ajustement (insuffisance) : D 6702 « Charges fiscales estimées » / C 4500 « Dettes fiscales estimées » pour 8.000 €';
+}
+function answerCbQuiz1(i){
+  const fb=document.getElementById('fbCbQ1');
+  if(i===1){fb.className='feedback show success';fb.textContent='✅ Correct ! Le 4500 est un compte de passif (dette envers le fisc), il apparaît au bilan au passif.'}
+  else{fb.className='feedback show error';fb.textContent='❌ Le 4500 est un compte de passif (classe 4, sous-catégorie dettes). Il figure au bilan, côté passif.'}
+}
+function answerCbQuiz2(i){
+  const fb=document.getElementById('fbCbQ2');
+  if(i===0){fb.className='feedback show success';fb.textContent='✅ Correct ! Le 6702 est une charge supplémentaire qui diminue le résultat de l\'exercice.'}
+  else{fb.className='feedback show error';fb.textContent='❌ Le 6702 est un compte de la classe 6 (charges). Débiter ce compte augmente les charges et diminue donc le résultat.'}
+}
+
+// Init sim
+updateSim();
+</script>
+</body>
+</html>
